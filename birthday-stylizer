@@ -1,0 +1,106 @@
+# filename: birthday_stylizer.py
+import datetime
+import calendar
+
+# 1) Опрашиваем пользователя
+day = int(input("Введите день рождения (1-31): "))
+month = int(input("Введите месяц рождения (1-12): "))
+year = int(input("Введите год рождения (напр. 1984): "))
+birth_date = datetime.date(year, month, day)
+
+# 2) Функция определения дня недели
+def get_weekday(d: datetime.date) -> str:
+    # weekday(): 0=понедельник ... 6=воскресенье
+    days = ["Понедельник", "Вторник", "Среда", "Четверг",
+            "Пятница", "Суббота", "Воскресенье"]
+    return days[d.weekday()]
+
+# 3) Функция проверки високосного года
+def is_leap(y: int) -> bool:
+    return calendar.isleap(y)
+
+# 4) Функция вычисления текущего возраста
+def get_age(d: datetime.date) -> int:
+    today = datetime.date.today()
+    age = today.year - d.year
+    # Если ещё не был день рождения в этом году
+    if (today.month, today.day) < (d.month, d.day):
+        age -= 1
+    return age
+
+# 5) Паттерны цифр «звёздочками» (5x3)
+DIGITS = {
+    '0': ["***",
+          "* *",
+          "* *",
+          "* *",
+          "***"],
+    '1': ["  *",
+          "  *",
+          "  *",
+          "  *",
+          "  *"],
+    '2': ["***",
+          "  *",
+          "***",
+          "*  ",
+          "***"],
+    '3': ["***",
+          "  *",
+          "***",
+          "  *",
+          "***"],
+    '4': ["* *",
+          "* *",
+          "***",
+          "  *",
+          "  *"],
+    '5': ["***",
+          "*  ",
+          "***",
+          "  *",
+          "***"],
+    '6': ["***",
+          "*  ",
+          "***",
+          "* *",
+          "***"],
+    '7': ["***",
+          "  *",
+          "  *",
+          "  *",
+          "  *"],
+    '8': ["***",
+          "* *",
+          "***",
+          "* *",
+          "***"],
+    '9': ["***",
+          "* *",
+          "***",
+          "  *",
+          "***"],
+    ' ': ["   ", "   ", "   ", "   ", "   "]  # для пробелов
+}
+
+def stylize_date(d: datetime.date) -> None:
+    # Форматируем dd mm yyyy
+s = f"{d.day:02d} {d.year:04d}"
+    # Разбиваем на символы
+    chars = list(s)
+    # Для каждой из 5 строк строим вывод
+    for row in range(5):
+        line = []
+        for ch in chars:
+            line.append(DIGITS.get(ch, DIGITS[' '])[row])
+        # между символами можно добавить пробел
+        print(" ".join(line))
+
+# --- Вывод результатов ---
+print("\nРезультаты:")
+print("Дата рождения:", birth_date.strftime("%d.%m.%Y"))
+print("День недели: ", get_weekday(birth_date))
+print("Високосный год?", "Да" if is_leap(year) else "Нет")
+print("Ваш возраст: ", get_age(birth_date), "лет")
+print("\nСтилизованный вывод даты:")
+stylize_date(birth_date)
